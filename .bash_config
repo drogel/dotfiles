@@ -29,3 +29,9 @@ fi;
 if type _git &> /dev/null; then
 	complete -o default -o nospace -F _git g;
 fi;
+
+# Make fzf use ripgrep, following symlinks and including dotfiles.
+if type rg &> /dev/null; then
+	export FZF_DEFAULT_COMMAND='rg --files --follow --no-ignore-vcs --hidden'
+	export FZF_DEFAULT_OPTS='-m'
+fi;

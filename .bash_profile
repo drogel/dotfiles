@@ -37,8 +37,8 @@ if [ "$(uname)" == "Darwin" ]; then
 	sourceFiles "${macosFiles[@]}"
 fi
 
-# Adds Cursor binary locations to the path
+# Adds ~/.local/bin to the path, where the Claude Code binary is installed.
 export PATH="$HOME/.local/bin:$PATH"
 
 # Sets up rbenv
-echo 'eval "$(rbenv init - bash)"' >> ~/.bash_profile
+command -v rbenv &> /dev/null && eval "$(rbenv init - bash)"

@@ -36,3 +36,8 @@ set nowrap
 " searching for spelling mistakes.
 set wrapscan
 
+" Apply the dracula colorscheme.
+packadd! dracula
+let g:dracula_colorterm = 0
+let g:dracula_italic = 0
+colorscheme dracula

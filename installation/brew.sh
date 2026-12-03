@@ -19,7 +19,7 @@ BREW_PREFIX=$(brew --prefix)
 
 # Install a modern version of Bash.
 brew install bash
-brew install bash-completion2
+brew install bash-completion@2
 
 # Switch to using brew-installed bash as default shell.
 if ! fgrep -q "${BREW_PREFIX}/bin/bash" /etc/shells; then
@@ -38,6 +38,7 @@ brew install gmp
 # Install git and git Large File System.
 brew install git
 brew install git-lfs
+git lfs install
 
 # Install jq to manipulate json objects from the command line.
 brew install jq
@@ -52,13 +53,7 @@ $(brew --prefix)/opt/fzf/install
 
 # Install ripgrep for recursively searching directories with a regex patterns.
 brew install ripgrep
-# fzf does not use ripgrep by default, so we need to tell fzf to use ripgrep
-# with the FZF_DEFAULT_COMMAND variable. This also modifies fzf so that it
-# includes dotfiles in the search results.
-if type rg &> /dev/null; then
-	export FZF_DEFAULT_COMMAND='rg --files --follow --no-ignore-vcs --hidden'
-	export FZF_DEFAULT_OPTS='-m'
-fi
+# fzf is configured to use ripgrep in the .bash_config dotfile.
 
 # Install swift-format, the official Apple CLI tool for formatting swift code.
 brew install swift-format
@@ -98,6 +93,47 @@ brew install pre-commit
 
 # Install GitHub CLI, a terminal tool to interact with GitHub
 brew install gh
+
+# Install rbenv to manage Ruby versions, and Python 3.11.
+brew install rbenv
+brew install python@3.11
+
+# Install Node, nvm to manage its versions, and pnpm.
+brew install node
+brew install nvm
+brew install pnpm
+
+# Install uv and pipx to install Python CLI tools in isolated environments.
+brew install uv
+brew install pipx
+
+# Install image and diagram tools.
+brew install imagemagick
+brew install ghostscript
+brew install graphviz
+
+# Install iOS development tools.
+brew install fastlane
+brew install swiftgen
+brew install periphery
+brew install mint
+brew install xcsift
+brew install facebook/fb/idb-companion
+pipx install fb-idb
+brew install mihaelamj/tap/cupertino
+
+# Install the Atlassian CLI, used by the Jira agent skills.
+brew install atlassian/acli/acli
+
+# Install other apps.
+brew install --cask google-chrome
+brew install --cask wispr-flow
+brew install --cask sf-symbols
+
+# Install Claude Code.
+if ! command -v claude &> /dev/null; then
+	curl -fsSL https://claude.ai/install.sh | bash
+fi
 
 # Remove outdated versions from the cellar.
 brew cleanup

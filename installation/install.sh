@@ -52,6 +52,13 @@ if [ -d "$DOTFILES_DIR/.agents" ]; then
 	done
 fi;
 
+# Copy the Claude Code settings and status line script to ~/.claude.
+if [ -d "$DOTFILES_DIR/.agents/claude" ]; then
+	echo "Copying Claude Code settings to ~/.claude...";
+	mkdir -p ~/.claude/state;
+	cp "$DOTFILES_DIR"/.agents/claude/* ~/.claude/;
+fi;
+
 # Install the dracula vim theme.
 source installation/install_vim_dracula.sh
 

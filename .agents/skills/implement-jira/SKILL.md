@@ -12,15 +12,15 @@ The main agent acts as an **orchestrator**: it gathers context, distills it, and
 ## Invocation
 
 ```
-/implement-jira AWHL-1234
-/implement-jira AWHL-1234 @../../studies/AWHL-1234.md
-/implement-jira AWHL-1234 "use the new payments SDK for this"
+/implement-jira PROJ-1234
+/implement-jira PROJ-1234 @../../studies/PROJ-1234.md
+/implement-jira PROJ-1234 "use the new payments SDK for this"
 ```
 
 ## Inputs
 
-- **Jira issue ID** (required): e.g. `AWHL-1234`
-- **Additional context** (optional): free-text hints or a design-doc reference (e.g. `@../../studies/AWHL-1234.md`)
+- **Jira issue ID** (required): e.g. `PROJ-1234`
+- **Additional context** (optional): free-text hints or a design-doc reference (e.g. `@../../studies/PROJ-1234.md`)
 
 ## Prerequisites
 
