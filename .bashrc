@@ -15,6 +15,11 @@ set -o vi
 # Adds homebrew to the path for M1 macs.
 eval $(/opt/homebrew/bin/brew shellenv)
 
+# Loads nvm, the Node version manager, and its bash completion.
+export NVM_DIR="$HOME/.nvm"
+[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && source "/opt/homebrew/opt/nvm/nvm.sh"
+[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && source "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
+
 # Shell will launch tmux on start up. It will only do so if tmux exists on the
 # system, if we are on an interactive shell, and if tmux is not trying to run
 # within itself.

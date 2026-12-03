@@ -21,3 +21,6 @@ Thumbs.db
 
 # Merge conflicts original backup files.
 *.orig
+
+# Local Claude Code settings, not meant to be shared.
+**/.claude/settings.local.json
